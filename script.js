@@ -58,7 +58,7 @@ function copySiteLink() {
 
 function shareWhatsApp() {
   const url = window.location.href.split("#")[0];
-  const text = "حمّل تطبيقات «المتعبد» و«مطاردة المدينة» من موقع تطبيقاتك: " + url;
+  const text = "حمّل تطبيقات أحمد البري من موقع تطبيقاتك: " + url;
   window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
 }
 
