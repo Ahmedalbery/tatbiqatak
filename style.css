@@ -157,3 +157,7 @@ footer a{color:var(--muted); font-weight:700}
 .dl-count{font-weight:800;color:var(--accent,#6d28d9);margin:.2rem 0 .7rem;min-height:1.2em}
 
 img.icon{object-fit:cover; display:block}
+
+a.card{color:var(--text); text-decoration:none}
+a.card:hover{text-decoration:none; transform:translateY(-2px)}
+.card{transition:transform .15s ease}
