@@ -118,6 +118,31 @@ async function loadMutaabbidRelease() {
   }
 }
 
+
+/* عدّاد التحميلات الحقيقي من GitHub + ترتيب التطبيقات بالأكثر تحميلًا */
+async function loadDownloadCounts() {
+  const els = document.querySelectorAll(".dl-count[data-repo]");
+  const counts = {};
+  for (const el of els) {
+    const repo = el.dataset.repo;
+    try {
+      if (!(repo in counts)) {
+        const res = await fetch("https://api.github.com/repos/Ahmedalbery/" + repo + "/releases?per_page=100");
+        if (!res.ok) throw new Error("api");
+        const rels = await res.json();
+        counts[repo] = rels.reduce((sum, rel) => sum + (rel.assets || []).filter(a => a.name.endsWith(".apk")).reduce((s, a) => s + (a.download_count || 0), 0), 0);
+      }
+      el.textContent = "⬇️ اتحمّل " + counts[repo].toLocaleString("ar-EG") + " مرة";
+      const card = el.closest(".card");
+      if (card) card.dataset.downloads = counts[repo];
+    } catch (e) { el.textContent = ""; }
+  }
+  const wrap = document.querySelector(".apps");
+  if (wrap) {
+    [...wrap.children].sort((a, b) => (b.dataset.downloads || 0) - (a.dataset.downloads || 0)).forEach(c => wrap.appendChild(c));
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("img[data-logo]").forEach((img) => { img.src = LOGO; });
   updateThemeButton();
@@ -129,6 +154,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (waBtn) waBtn.addEventListener("click", shareWhatsApp);
   makeQr();
   loadMutaabbidRelease();
+  loadDownloadCounts();
 
   /* زر إضافة الموقع للشاشة الرئيسية */
   let installPrompt = null;
