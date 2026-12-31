@@ -57,21 +57,21 @@ a:hover{text-decoration:underline}
 section{padding:38px 0 6px}
 h2.section-title{font-size:1.6rem; margin:0 0 6px; font-weight:900}
 p.section-sub{color:var(--muted); margin:0 0 20px}
-.apps{display:grid; grid-template-columns:1fr 1fr; gap:20px}
-@media (max-width:760px){ .apps{grid-template-columns:1fr} }
+.apps{display:grid; grid-template-columns:1fr 1fr; gap:16px}
 .card{
   background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
-  padding:26px; box-shadow:var(--shadow); position:relative; display:flex; flex-direction:column;
+  padding:22px 16px; box-shadow:var(--shadow); position:relative; display:flex; flex-direction:column;
+  text-align:center; border-radius:28px;
 }
 .card .icon{
-  width:64px; height:64px; border-radius:18px; display:flex; align-items:center; justify-content:center;
-  font-size:2rem; margin-bottom:14px; color:#fff;
+  width:88px; height:88px; border-radius:24px; display:flex; align-items:center; justify-content:center;
+  font-size:2rem; margin:0 auto 14px; color:#fff;
 }
 .icon-mutaabbid{background:linear-gradient(135deg,#0f766e,#14b8a6)}
 .icon-game{background:linear-gradient(135deg,#7b2ff7,#1e90e8)}
 .card h3{margin:0 0 6px; font-size:1.45rem; font-weight:900}
 .card .desc{color:var(--muted); margin:0 0 14px}
-.card ul.features{margin:0 0 18px; padding-inline-start:20px; color:var(--text)}
+.card ul.features{margin:0 0 18px; padding-inline-start:20px; color:var(--text); text-align:start; font-size:.92rem}
 .card ul.features li{margin:3px 0}
 .badge-new{
   position:absolute; top:18px; inset-inline-end:18px; background:var(--gold); color:#3a2a00;
@@ -154,6 +154,6 @@ footer a{color:var(--muted); font-weight:700}
 .prose h2{margin-top:30px}
 .prose p,.prose li{color:var(--muted)}
 
-.dl-count{font-weight:700;color:var(--accent,#6d28d9);margin:.35rem 0;min-height:1.2em}
+.dl-count{font-weight:800;color:var(--accent,#6d28d9);margin:.2rem 0 .7rem;min-height:1.2em}
 
 img.icon{object-fit:cover; display:block}
